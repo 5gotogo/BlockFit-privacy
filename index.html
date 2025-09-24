@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockFit - Puzzle Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2f2a41;
+            background: linear-gradient(135deg, #5145ff 0%, #756bfe 45%, #ffa9d1 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            border-radius: 28px;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 6px 30px rgba(0, 0, 0, 0.35);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 34px;
+            opacity: 0.92;
+            animation: fadeInUp 1s ease-out 0.15s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            margin-top: 44px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .btn {
+            padding: 16px 34px;
+            border: none;
+            border-radius: 999px;
+            font-size: 1.08rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #5c56ff;
+            box-shadow: 0 15px 40px rgba(17, 10, 63, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 46px rgba(17, 10, 63, 0.28);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 22px;
+            margin: 70px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 30px;
+            border-radius: 22px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(16px);
+        }
+
+        .stat-number {
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin: 90px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 42px 32px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 18px 36px rgba(65, 48, 122, 0.16);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 24px 50px rgba(65, 48, 122, 0.22);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 22px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            color: #5145ff;
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-card p {
+            color: #5b5872;
+            line-height: 1.8;
+            font-size: 1.02rem;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 78px 24px;
+            background: rgba(31, 25, 76, 0.18);
+            border-radius: 26px;
+            margin: 80px 0;
+            backdrop-filter: blur(14px);
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 2.6rem;
+            margin-bottom: 18px;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.28rem;
+            margin-bottom: 32px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 65px;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.95);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-elements::before,
+        .floating-elements::after {
+            content: '';
+            position: absolute;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.15);
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .floating-elements::before {
+            width: 120px;
+            height: 120px;
+            top: 18%;
+            left: 12%;
+            transform: rotate(12deg);
+        }
+
+        .floating-elements::after {
+            width: 90px;
+            height: 90px;
+            top: 65%;
+            right: 10%;
+            animation-delay: 2s;
+            transform: rotate(-18deg);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-18px) rotate(6deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements"></div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>BlockFit</h1>
+            <p>Slide, rotate, and snap vivid blocks into place in a soothing puzzle flow.</p>
+            <div class="hero-buttons">
+                <a href="apple-review-support.html" class="btn btn-primary">App Support</a>
+                <a href="privacy-policy.html" class="btn btn-secondary">Privacy Policy</a>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Handcrafted Levels</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Ads or Paywalls</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Offline Play</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">Solutions to Explore</span>
+            </div>
+        </div>
+
+        <div class="features" id="features">
+            <div class="feature-card">
+                <span class="feature-icon">🧩</span>
+                <h3>Block-Fitting Gameplay</h3>
+                <p>Drag, rotate, and position bold puzzle pieces until every space is filled. Smooth touch controls keep every move satisfying.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🎯</span>
+                <h3>Mindful Challenges</h3>
+                <p>From breezy warm-ups to expert brain-teasers, difficulty adapts to your pace so every session feels rewarding.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🏆</span>
+                <h3>Progression & Rewards</h3>
+                <p>Earn stars, unlock themed level packs, and keep your streak alive without creating an account.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🎮</span>
+                <h3>Play Anywhere</h3>
+                <p>Works great on phones and tablets, in portrait or landscape. Enjoy distraction-free puzzling even when offline.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">💡</span>
+                <h3>Smart Hint System</h3>
+                <p>Optional hints highlight clever placements while keeping the final solution in your hands.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🌙</span>
+                <h3>Relaxing Atmosphere</h3>
+                <p>Pick from light or dark themes, enjoy calm soundscapes, and settle into a screen-time break that boosts focus.</p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Ready to Fit the Blocks?</h2>
+            <p>Join players who unwind, recharge, and sharpen their minds with BlockFit every day.</p>
+            <a href="apple-review-support.html" class="btn btn-primary">Discover BlockFit</a>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 BlockFit. All rights reserved.</p>
+            <p>Developed by <strong>JiaBao Dai</strong></p>
+            <p>Contact: <a href="mailto:298030287@qq.com">298030287@qq.com</a></p>
+        </div>
+    </div>
+</body>
+</html>

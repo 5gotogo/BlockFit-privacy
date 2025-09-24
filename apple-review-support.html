@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockFit - Puzzle Challenge | App Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.65;
+            color: #2f2a41;
+            background-color: #f4f5fb;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 26px 20px 40px;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #5145ff 0%, #756bfe 45%, #ffa9d1 100%);
+            color: white;
+            padding: 52px 24px;
+            border-radius: 22px;
+            margin-bottom: 36px;
+        }
+
+        .header h1 {
+            font-size: 2.9rem;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 1.28rem;
+            opacity: 0.93;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 14px 28px rgba(67, 71, 133, 0.12);
+        }
+
+        .card h2 {
+            color: #5145ff;
+            font-size: 1.9rem;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: #2f2a41;
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            margin-top: 26px;
+        }
+
+        .feature-list,
+        .support-list {
+            list-style: none;
+        }
+
+        .feature-list li,
+        .support-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #ececf7;
+            font-size: 1.02rem;
+        }
+
+        .feature-list li:last-child,
+        .support-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: "\2713";
+            color: #5145ff;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .app-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin: 24px 0;
+        }
+
+        .app-info-item {
+            background: #f4f5fb;
+            padding: 18px;
+            border-radius: 14px;
+            font-size: 1.02rem;
+        }
+
+        .app-info-item strong {
+            display: block;
+            color: #5145ff;
+            margin-bottom: 6px;
+            font-size: 0.96rem;
+            letter-spacing: 0.4px;
+        }
+
+        .highlight {
+            background: #fff6d6;
+            border: 1px solid #ffe1a8;
+            padding: 20px;
+            border-radius: 14px;
+            margin: 24px 0;
+            font-size: 1.02rem;
+        }
+
+        .highlight h3 {
+            color: #a86b00;
+            margin-bottom: 10px;
+        }
+
+        .privacy-section {
+            background: #e6f7f2;
+            border: 1px solid #b7e7d6;
+            padding: 24px;
+            border-radius: 16px;
+            margin: 26px 0;
+        }
+
+        .privacy-section h3 {
+            color: #1f8a63;
+            margin-bottom: 12px;
+        }
+
+        .contact-info {
+            background: #f4f5fb;
+            padding: 22px;
+            border-radius: 16px;
+            margin-top: 22px;
+        }
+
+        .contact-info h3 {
+            color: #5145ff;
+            margin-bottom: 12px;
+        }
+
+        a {
+            color: #5145ff;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>BlockFit</h1>
+            <p>Block Puzzle & Brain Training Game – Relaxing, Offline, and Family-Friendly</p>
+        </div>
+
+        <div class="card">
+            <h2>App Overview</h2>
+            <p>BlockFit is a calm yet challenging block puzzle game that encourages mindful problem solving. Players drag and rotate colorful block pieces to completely fill the board, earning stars and streaks for solving levels without using hints. The experience focuses on quick play sessions, polished visuals, and a frictionless flow with no ads or paywalls.</p>
+
+            <div class="app-info">
+                <div class="app-info-item">
+                    <strong>App Category</strong>
+                    Games / Puzzle
+                </div>
+                <div class="app-info-item">
+                    <strong>Target Players</strong>
+                    Casual puzzle fans, brain training seekers, and players of all ages
+                </div>
+                <div class="app-info-item">
+                    <strong>Platform</strong>
+                    iOS (iPhone & iPad)
+                </div>
+                <div class="app-info-item">
+                    <strong>Languages</strong>
+                    English (in-app text), localized landing pages available
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Main Features</h2>
+            <ul class="feature-list">
+                <li>500+ handcrafted block puzzles grouped into themed packs</li>
+                <li>Daily Challenge mode with rotating boards and gentle soundscapes</li>
+                <li>Adaptive difficulty that unlocks advanced boards as players improve</li>
+                <li>Optional hint system that suggests strategic placements without auto-solving</li>
+                <li>Offline-first gameplay with no registration required</li>
+                <li>Progress tracking with stars, streaks, and achievement badges</li>
+                <li>Colorblind-friendly palette and high-contrast mode toggle</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>How to Play</h2>
+            <h3>Step 1: Pick a Puzzle</h3>
+            <p>Select a level pack or start the Daily Challenge. Each puzzle shows an empty grid and a collection of block shapes.</p>
+
+            <h3>Step 2: Place the Blocks</h3>
+            <p>Drag blocks onto the grid, rotate with a quick tap, and snap them into place. Pieces highlight when positioned correctly.</p>
+
+            <h3>Step 3: Complete the Board</h3>
+            <p>Fill every tile to finish the level. Earn bonus stars for solving without hints or for completing streaks of daily puzzles.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h3>Privacy & Data Use</h3>
+            <p>BlockFit stores gameplay progress locally on the device. The game collects no personal information, does not require an account, and contains no ads or analytics SDKs. Players can reset their progress at any time from the in-app settings menu.</p>
+        </div>
+
+        <div class="highlight">
+            <h3>Review Notes</h3>
+            <p>BlockFit delivers a calm, family-friendly puzzle experience with bright visuals and tactile feedback. There is no user-generated content and no external links beyond the privacy policy and support email. The app complies with App Store review guidelines and is fully playable offline.</p>
+        </div>
+
+        <div class="card">
+            <h2>Technical Details</h2>
+            <ul class="feature-list">
+                <li>Native SwiftUI interface optimized for 60fps touch interactions</li>
+                <li>Offline Core Data storage for puzzles, progress, and preferences</li>
+                <li>Support for light/dark appearance and Dynamic Type fonts</li>
+                <li>Haptic feedback on placements and streak milestones</li>
+                <li>Game Center achievements (optional, player initiated)</li>
+                <li>No in-app purchases, subscriptions, or advertising SDKs</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Support & Feedback</h2>
+            <p>If you encounter any issues or have feature requests, reach out through the channels below. We value every suggestion and respond promptly to keep BlockFit polished and enjoyable.</p>
+            <ul class="support-list">
+                <li>Email: 298030287@qq.com</li>
+                <li>We aim to reply within 24 hours on business days.</li>
+                <li>Please include device model, iOS version, and screenshots if relevant.</li>
+            </ul>
+
+            <div class="contact-info">
+                <h3>Developer Contact</h3>
+                <p><strong>Developer:</strong> JiaBao Dai</p>
+                <p><strong>Email:</strong> <a href="mailto:298030287@qq.com">298030287@qq.com</a></p>
+                <p><strong>Version:</strong> 1.0</p>
+                <p><strong>Last Updated:</strong> 2025</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
